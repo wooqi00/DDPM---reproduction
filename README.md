@@ -50,7 +50,7 @@ The forward diffusion process gradually transforms clean images into Gaussian no
 
 Using the cumulative product of alpha, a noisy image at an arbitrary timestep can be obtained directly:
 
-$$x_t=\sqrt{\bar{\alpha}_t}x_0+\sqrt{1-\bar{\alpha}_t}\epsilon$$
+$$x_t = \sqrt{\bar{\alpha}_t}x_0 + \sqrt{1-\bar{\alpha}_t}\epsilon$$
 
 #### Noise Schedule
 
@@ -98,7 +98,7 @@ The training process follows Algorithm 1 of the original paper.
 
 For each training sample, a random timestep and Gaussian noise are sampled. The U-Net learns to predict the sampled noise using the simplified training objective:
 
-$$L_{\text{simple}}=\mathbb{E}_{x_0,t,\epsilon}\left[\left\|\epsilon-\epsilon_\theta(x_t,t)\right\|^2\right]$$
+$$L_{\text{simple}} = \mathbb{E}_{x_0,t,\epsilon}\left[\left\|\epsilon - \epsilon_\theta(x_t,t)\right\|^2\right]$$
 
 The model is optimized using the mean squared error (MSE) between the actual and predicted noise.
 
@@ -109,7 +109,7 @@ The reverse diffusion process foloows Algorithm 2 of the original paper.
 
 Starting from standard Gaussian noise, the model iteratively predicts noise and estimates the mean of the reverse transition distribution.
 
-$$\mu_\theta(x_t,t)=\frac{1}{\sqrt{\alpha_t}}\left(x_t-\frac{\beta_t}{\sqrt{1-\bar{alpha_t}}\epsilon_\theta(x_t,t)\right)$$
+$$\mu_\theta(x_t,t) = \frac{1}{\sqrt{\alpha_t}}\left(x_t - \frac{\beta_t}{\sqrt{1 - \bar{\alpha_t}}}\epsilon_\theta(x_t,t)\right)$$
 
 The previous sample is generated as:
 
