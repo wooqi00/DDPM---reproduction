@@ -1,0 +1,17 @@
+# Model checkpoints
+checkpoints/
+*.pt
+*.pth
+
+# Jupyter Notebook
+.ipynb_checkpoints/
+
+# Python
+__pycache__/
+*.pyc
+
+# Environment
+.env
+
+# macOS
+.DS_Store
