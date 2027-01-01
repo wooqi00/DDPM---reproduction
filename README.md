@@ -105,7 +105,7 @@ The model is optimized using the mean squared error (MSE) between the actual and
 
 ### 3.4. Reverse Process
 
-The reverse diffusion process foloows Algorithm 2 of the original paper.
+The reverse diffusion process follows Algorithm 2 of the original paper.
 
 Starting from standard Gaussian noise, the model iteratively predicts noise and estimates the mean of the reverse transition distribution.
 
